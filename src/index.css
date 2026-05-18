@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-wood-base: #fdfcfb;
+  --color-wood-sidebar: #ffffff;
+  --color-wood-primary: #7c4d32;
+  --color-wood-dark: #3e2723;
+  --color-wood-accent: #8d6e63;
+  --color-wood-cream: #faf7f5;
+  --color-wood-border: #f1edea;
+}
+
+body {
+  background-color: var(--color-wood-base);
+  color: var(--color-wood-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+}
+
+@layer utilities {
+  .dashboard-card {
+    @apply bg-white p-6 rounded-[1.5rem] border border-wood-border shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-300;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-gray-500 font-medium text-sm;
+  }
+  
+  .sidebar-item-active {
+    @apply bg-wood-primary text-white shadow-lg shadow-wood-primary/20;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
